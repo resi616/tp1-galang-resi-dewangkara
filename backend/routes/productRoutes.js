@@ -1,20 +1,18 @@
-const express = require('express');
-const router = express.Router();
-const {
+import express from 'express'; // Gunakan import, bukan require
+import {
   getALLProducts,
   getProduct,
   createProduct,
   updateProduct,
   deleteProduct,
-} = require('../controllers/productController.js');
+} from '../controllers/productController.js';
+
+const router = express.Router();
 
 router.get('/', getALLProducts);
-// get one product
 router.get('/:id', getProduct);
-// create product
 router.post('/', createProduct);
-// update product
 router.put('/:id', updateProduct);
-// delete productt
 router.delete('/:id', deleteProduct);
-module.exports = router;
+
+export default router;

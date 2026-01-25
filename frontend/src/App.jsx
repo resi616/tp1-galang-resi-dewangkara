@@ -5,19 +5,27 @@ import {
   Route,
   Link,
   useLocation,
+  Navigate,
 } from 'react-router-dom';
-import { ShoppingBag, Menu, X } from 'lucide-react';
+import { ShoppingBag, Menu, X, LogOut } from 'lucide-react';
 
 import Home from './components/Home.jsx';
 import NewPage from './components/NewPage.jsx';
 import PreOwnedPage from './components/PreOwnedPage.jsx';
 import AllWatchesPage from './components/AllWatchesPage.jsx';
+import Login from './pages/Login.jsx';
+import Register from './pages/Register.jsx';
 
 function Navigation() {
   const location = useLocation();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-
   const isActive = (path) => location.pathname === path;
+
+  const handleLogout = () => {
+    localStorage.removeItem('token');
+    localStorage.removeItem('user');
+    window.location.href = '/login';
+  };
 
   return (
     <>
@@ -35,33 +43,25 @@ function Navigation() {
             <div className='hidden md:flex items-center gap-8'>
               <Link
                 to='/'
-                className={`text-sm tracking-wide transition-colors hover:text-white ${
-                  isActive('/') ? 'text-white' : 'text-gray-400'
-                }`}
+                className={`text-sm tracking-wide transition-colors hover:text-white ${isActive('/') ? 'text-white' : 'text-gray-400'}`}
               >
                 HOME
               </Link>
               <Link
                 to='/new'
-                className={`text-sm tracking-wide transition-colors hover:text-white ${
-                  isActive('/new') ? 'text-white' : 'text-gray-400'
-                }`}
+                className={`text-sm tracking-wide transition-colors hover:text-white ${isActive('/new') ? 'text-white' : 'text-gray-400'}`}
               >
                 NEW
               </Link>
               <Link
                 to='/preowned'
-                className={`text-sm tracking-wide transition-colors hover:text-white ${
-                  isActive('/preowned') ? 'text-white' : 'text-gray-400'
-                }`}
+                className={`text-sm tracking-wide transition-colors hover:text-white ${isActive('/preowned') ? 'text-white' : 'text-gray-400'}`}
               >
                 PRE-OWNED
               </Link>
               <Link
                 to='/products'
-                className={`text-sm tracking-wide transition-colors hover:text-white ${
-                  isActive('/products') ? 'text-white' : 'text-gray-400'
-                }`}
+                className={`text-sm tracking-wide transition-colors hover:text-white ${isActive('/products') ? 'text-white' : 'text-gray-400'}`}
               >
                 ALL WATCHES
               </Link>
@@ -76,9 +76,16 @@ function Navigation() {
               </Link>
 
               <button
+                onClick={handleLogout}
+                className='text-gray-400 hover:text-red-500 transition-colors'
+                title='Logout'
+              >
+                <LogOut size={20} />
+              </button>
+
+              <button
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
                 className='md:hidden text-white p-1 hover:text-gray-300 transition-colors'
-                aria-label='Toggle menu'
               >
                 {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
               </button>
@@ -138,17 +145,67 @@ function Navigation() {
     </>
   );
 }
+const ProtectedRoute = ({ children }) => {
+  const token = localStorage.getItem('token');
+  if (!token) {
+    return <Navigate to='/login' replace />;
+  }
+  return children;
+};
 
 export default function App() {
+  const token = localStorage.getItem('token');
+
   return (
     <Router>
-      <div>
-        <Navigation />
+      <div className='min-h-screen bg-white'>
+        {token && <Navigation />}
+
         <Routes>
-          <Route path='/' element={<Home />} />
-          <Route path='/new' element={<NewPage />} />
-          <Route path='/preowned' element={<PreOwnedPage />} />
-          <Route path='/products' element={<AllWatchesPage />} />
+          {/* Rute Publik */}
+          <Route
+            path='/login'
+            element={!token ? <Login /> : <Navigate to='/' />}
+          />
+          <Route
+            path='/register'
+            element={!token ? <Register /> : <Navigate to='/' />}
+          />
+
+          <Route
+            path='/'
+            element={
+              <ProtectedRoute>
+                <Home />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path='/new'
+            element={
+              <ProtectedRoute>
+                <NewPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path='/preowned'
+            element={
+              <ProtectedRoute>
+                <PreOwnedPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path='/products'
+            element={
+              <ProtectedRoute>
+                <AllWatchesPage />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route path='*' element={<Navigate to='/' />} />
         </Routes>
       </div>
     </Router>
