@@ -15,6 +15,11 @@ import PreOwnedPage from './components/PreOwnedPage.jsx';
 import AllWatchesPage from './components/AllWatchesPage.jsx';
 import Login from './pages/Login.jsx';
 import Register from './pages/Register.jsx';
+import ReactGA from 'react-ga4';
+
+ReactGA.initialize('G-JEGT599TD0');
+
+ReactGA.send({ hitType: 'pageview', page: window.location.pathname });
 
 function Navigation() {
   const location = useLocation();
