@@ -16,11 +16,13 @@ export function NewPage() {
   useEffect(() => {
     const fetchWatches = async () => {
       try {
-        const response = await axios.get('http://localhost:3000/api/products');
+        const response = await axios.get(
+          'https://tp1-galang-resi-dewangkara.vercel.app/api/products',
+        );
         const newWatches = response.data.filter(
           (watch) =>
             watch.condition === 'Never Worn' ||
-            watch.condition === 'Factory Sealed'
+            watch.condition === 'Factory Sealed',
         );
         setWatches(newWatches);
         setFilteredWatches(newWatches);
@@ -40,7 +42,7 @@ export function NewPage() {
     // Filter by Condition
     if (selectedCondition !== 'Semua') {
       filtered = filtered.filter(
-        (watch) => watch.condition === selectedCondition
+        (watch) => watch.condition === selectedCondition,
       );
     }
 
@@ -115,7 +117,7 @@ export function NewPage() {
                           {condition}
                         </span>
                       </label>
-                    )
+                    ),
                   )}
                 </div>
               </div>

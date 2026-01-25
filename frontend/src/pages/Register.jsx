@@ -22,7 +22,10 @@ const Register = () => {
     }
 
     try {
-      await axios.post('http://localhost:3000/api/users/register', formData);
+      await axios.post(
+        'https://tp1-galang-resi-dewangkara.vercel.app/api/users/register',
+        formData,
+      );
       alert('Registration successful! Please sign in.');
       navigate('/login');
     } catch (error) {

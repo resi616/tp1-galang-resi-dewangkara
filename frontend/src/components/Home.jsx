@@ -10,7 +10,9 @@ export function Home() {
   useEffect(() => {
     const fetchFeatured = async () => {
       try {
-        const response = await axios.get('http://localhost:3000/api/products');
+        const response = await axios.get(
+          'https://tp1-galang-resi-dewangkara.vercel.app/api/productshttps://tp1-galang-resi-dewangkara.vercel.app/api/products',
+        );
         setFeaturedWatches(response.data.slice(0, 3));
       } catch (error) {
         console.error('Gagal mengambil data produk:', error);

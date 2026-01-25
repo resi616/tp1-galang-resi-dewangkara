@@ -16,19 +16,16 @@ const Login = () => {
     setLoading(true);
 
     try {
-      // Menghubungkan ke API Login yang sudah kita buat di backend
       const response = await axios.post(
-        'http://localhost:3000/api/users/login',
+        'https://tp1-galang-resi-dewangkara.vercel.app/api/users/login',
         formData,
       );
 
-      // Simpan Token JWT ke localStorage
       localStorage.setItem('token', response.data.token);
       localStorage.setItem('user', JSON.stringify(response.data));
 
-      // Arahkan ke halaman utama setelah login berhasil
       navigate('/');
-      window.location.reload(); // Refresh untuk mengaktifkan Navbar di App.jsx
+      window.location.reload();
     } catch (error) {
       setError(error.response?.data?.message || 'Login failed');
       console.error('Login error:', error);

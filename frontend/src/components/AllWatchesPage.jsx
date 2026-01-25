@@ -16,7 +16,9 @@ export function AllWatchesPage() {
   useEffect(() => {
     const fetchWatches = async () => {
       try {
-        const response = await axios.get('http://localhost:3000/api/products');
+        const response = await axios.get(
+          'https://tp1-galang-resi-dewangkara.vercel.app/api/products',
+        );
         setWatches(response.data);
         setFilteredWatches(response.data);
         setLoading(false);
@@ -38,13 +40,13 @@ export function AllWatchesPage() {
         filtered = filtered.filter(
           (watch) =>
             watch.condition === 'Never Worn' ||
-            watch.condition === 'Factory Sealed'
+            watch.condition === 'Factory Sealed',
         );
       } else if (selectedCondition === 'Pre-Owned') {
         filtered = filtered.filter(
           (watch) =>
             watch.condition === 'Mint Condition' ||
-            watch.condition === 'Certified Authentic'
+            watch.condition === 'Certified Authentic',
         );
       }
     }
